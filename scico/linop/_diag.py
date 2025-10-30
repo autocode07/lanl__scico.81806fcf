@@ -24,7 +24,7 @@ from ._linop import LinearOperator, _wrap_add_sub
 __all__ = ["Diagonal", "Identity", "ScaledIdentity"]
 
 
-class Diagonal(LinearOperator):
+class Diagonal():
     """Diagonal linear operator."""
 
     def __init__(
