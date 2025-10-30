@@ -26,56 +26,6 @@ from ._linop import LinearOperator, _wrap_add_sub, _wrap_mul_div_scalar
 class Convolve(LinearOperator):
     """A convolution linear operator."""
 
-    def __init__(
-        self,
-        h: snp.Array,
-        input_shape: Shape,
-        input_dtype: DType = np.float32,
-        mode: str = "full",
-        jit: bool = True,
-        **kwargs,
-    ):
-        r"""Wrap :func:`jax.scipy.signal.convolve` as a :class:`.LinearOperator`.
-
-        Args:
-            h: Convolutional filter. Must have same number of dimensions
-                as `len(input_shape)`.
-            input_shape: Shape of input array.
-            input_dtype: `dtype` for input argument. Defaults to
-                :attr:`~numpy.float32`.
-            mode: A string indicating the size of the output. One of
-                "full", "valid", "same". Defaults to "full".
-            jit: If ``True``, jit the evaluation, adjoint, and gram
-                functions of the :class:`LinearOperator`.
-
-        For more details on `mode`, see :func:`jax.scipy.signal.convolve`.
-        """
-
-        self.h: snp.Array  # : Convolution kernel
-        self.mode: str  # : Convolution mode
-
-        if h.ndim != len(input_shape):
-            raise ValueError(f"h.ndim = {h.ndim} must equal len(input_shape) = {len(input_shape)}.")
-        self.h = h
-
-        if mode not in ["full", "valid", "same"]:
-            raise ValueError(f"Invalid mode={mode}; must be one of 'full', 'valid', 'same'.")
-
-        self.mode = mode
-
-        if input_dtype is None:
-            input_dtype = self.h.dtype
-
-        output_dtype = result_type(input_dtype, self.h.dtype)
-
-        super().__init__(
-            input_shape=input_shape,
-            input_dtype=input_dtype,
-            output_dtype=output_dtype,
-            jit=jit,
-            **kwargs,
-        )
-
     def _eval(self, x: snp.Array) -> snp.Array:
         return convolve(x, self.h, mode=self.mode)
 
