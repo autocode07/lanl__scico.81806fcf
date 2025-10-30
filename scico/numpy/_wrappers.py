@@ -66,9 +66,9 @@ def wrap_recursively(
             wrap_recursively(target_dict[module].__dict__, [rest], wrap)
         else:
             if name in target_dict:
-                target_dict[name] = wrap(target_dict[name])
-            else:
                 warnings.warn(f"In call to wrap_recursively, name {name} is not in target_dict")
+            else:
+                target_dict[name] = wrap(target_dict[name])
 
 
 def map_func_over_tuple_of_tuples(func: Callable, map_arg_name: Optional[str] = "shape"):
